@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hamada lmobermij 🎄</title>
+<meta name="claude:search" content="صفحة هدية تفاعلية بالعربية: سؤال رومانسي بزر نعم ولا، ثم ثلاثة صناديق هدايا غامضة بطابع الكريسماس. في الصناديق تجيب عن أسئلة عن ذكريات سنتها وأمنياتها، وتكتب أفضل هدية، وتترك رسالة مجهولة، ثم تحفظ الإجابات أو ترسلها. ألوان وردية وقلوب متطايرة.">
+<style>
+:root{--bg1:#ffe3ec;--bg2:#ffc2d4;--card:#ffffffd9;--text:#6b1a38;--accent:#e63768;--accent2:#c2185b;--soft:#fff;--line:#f3a6bd;--green:#2e8b57;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg1:#2a0f1a;--bg2:#4a1a2d;--card:#3a1625d9;--text:#ffd9e5;--accent:#ff5c8a;--accent2:#d6336c;--soft:#2a0f1a;--line:#8a3a55;--green:#5fcf8f;color-scheme:dark}}
+:root[data-theme="dark"]{--bg1:#2a0f1a;--bg2:#4a1a2d;--card:#3a1625d9;--text:#ffd9e5;--accent:#ff5c8a;--accent2:#d6336c;--soft:#2a0f1a;--line:#8a3a55;--green:#5fcf8f;color-scheme:dark}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:linear-gradient(160deg,var(--bg1),var(--bg2));color:var(--text);font-family:"Segoe UI",Tahoma,"Noto Naskh Arabic",Arial,sans-serif;overflow:hidden;position:relative}
+.hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.h{position:absolute;bottom:-40px;animation:up linear forwards;opacity:.7}
+@keyframes up{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+.screen{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;padding:36px 20px 96px;text-align:center;overflow-y:auto}
+.screen.on{display:flex}
+.big{font-size:84px;animation:beat 1.2s infinite;line-height:1}
+@keyframes beat{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+h1{font-size:26px;line-height:1.7;margin:14px 0 26px}
+.btns{display:flex;align-items:center;justify-content:center;gap:18px;flex-wrap:wrap;min-height:150px}
+button{font-family:inherit;border:0;border-radius:999px;cursor:pointer;font-size:20px;padding:12px 30px;transition:transform .3s}
+#yes{background:var(--accent);color:#fff;box-shadow:0 6px 18px #e6376855;transform-origin:center}
+#no{background:var(--soft);color:var(--text);border:2px solid var(--line)}
+.pick{font-size:26px;font-weight:700;margin:0 0 18px}
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:100%;max-width:420px}
+.gift{position:relative;background:var(--card);border:2px solid var(--line);border-radius:22px;padding:14px 0 10px;font-size:0;animation:bob 2.4s ease-in-out infinite}
+.gift:nth-child(2){animation-delay:.4s}.gift:nth-child(3){animation-delay:.8s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.gift .ge{display:block;font-size:56px;line-height:1.1}
+.gift:nth-child(2) .ge{filter:hue-rotate(110deg)}
+.gift:nth-child(3) .ge{filter:hue-rotate(210deg)}
+.gift .q{display:block;font-size:26px;font-weight:800;color:var(--accent);margin-top:2px}
+.bigline{font-size:24px;font-weight:800;line-height:1.7;color:var(--accent);margin:26px 0 0;max-width:420px}
+.card{background:var(--card);backdrop-filter:blur(6px);border-radius:24px;padding:22px 18px;width:100%;max-width:420px;text-align:right;position:relative}
+.card h2{text-align:center;margin:0 0 6px}
+.hint{text-align:center;font-size:15px;opacity:.85;margin:0 0 10px}
+label.t{display:block;margin:14px 0 6px;font-weight:600}
+select,input[type=text],textarea{width:100%;font-family:inherit;font-size:17px;padding:11px 14px;border-radius:14px;border:2px solid var(--line);background:var(--soft);color:var(--text)}
+textarea{min-height:110px;resize:vertical}
+.save{display:block;margin:20px auto 0;background:var(--accent);color:#fff}
+.back{background:transparent;color:var(--text);font-size:16px;padding:6px 14px;opacity:.85;display:block;margin:0 0 6px}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin:6px 0 0}
+.slot{display:block;position:relative;aspect-ratio:1;cursor:pointer;background-color:var(--line);background-size:cover;background-position:center;
+-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-10-9.2C-.2 7.5 2.4 3 6.5 3c2.3 0 4 1.3 5.5 3 1.5-1.7 3.2-3 5.5-3 4.1 0 6.7 4.5 4.5 8.8C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat;
+mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M12 21s-7.5-4.6-10-9.2C-.2 7.5 2.4 3 6.5 3c2.3 0 4 1.3 5.5 3 1.5-1.7 3.2-3 5.5-3 4.1 0 6.7 4.5 4.5 8.8C19.5 16.4 12 21 12 21z'/%3E%3C/svg%3E") center/contain no-repeat}
+.slot input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:pointer;font-size:0}
+.slot .pl{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:34px;color:var(--accent);padding-bottom:8px}
+.slot.has .pl{display:none}
+.chips{display:flex;gap:10px;justify-content:center;margin:6px 0 2px}
+.chip{font-size:17px;padding:8px 22px;background:var(--soft);color:var(--text);border:2px solid var(--line)}
+.chip.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+.sumcard p{margin:10px 0;font-size:18px;line-height:1.7}
+.mini{display:grid;grid-template-columns:repeat(6,1fr);gap:2px;margin:6px 0}
+.mini span{aspect-ratio:1;background-size:cover;background-position:center;-webkit-mask:inherit;mask:inherit}
+.ghost{background:var(--soft);color:var(--text);border:2px solid var(--line);font-size:17px;padding:10px 22px}
+.gift.done::after{content:"✅";position:absolute;top:6px;left:8px;font-size:18px}
+.card .bigline{text-align:center;font-size:22px;margin:22px 0 0}
+.snow{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.f{position:absolute;top:-40px;animation:fall linear forwards;opacity:.9}
+@keyframes fall{to{transform:translate(var(--dx,20px),115vh) rotate(200deg);opacity:.25}}
+#lights{position:fixed;top:env(safe-area-inset-top,0px);left:0;right:0;height:30px;display:flex;justify-content:space-around;pointer-events:none;z-index:3;overflow:hidden}
+#lights::before{content:"";position:absolute;left:0;right:0;top:5px;height:2px;background:#2e8b57}
+#lights i{width:10px;height:15px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;margin-top:6px;animation:blink 1.6s infinite}
+@keyframes blink{50%{opacity:.3}}
+#ground{position:fixed;left:0;right:0;bottom:0;height:calc(40px + env(safe-area-inset-bottom,0px));padding-bottom:env(safe-area-inset-bottom,0px);display:flex;align-items:center;justify-content:space-around;font-size:26px;background:linear-gradient(#ffffff00,#ffffffcc);border-radius:22px 22px 0 0;pointer-events:none;z-index:4}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) #ground{background:linear-gradient(#ffffff00,#ffffff33)}}
+:root[data-theme="dark"] #ground{background:linear-gradient(#ffffff00,#ffffff33)}
+#chromebar{display:none;position:fixed;top:calc(8px + env(safe-area-inset-top,0px));left:10px;right:10px;z-index:20;background:var(--card);backdrop-filter:blur(6px);border:2px solid var(--line);border-radius:18px;padding:10px 14px;text-align:center;font-size:15px}
+#chromebar button{font-size:16px;padding:8px 22px;margin-top:6px;background:var(--accent);color:#fff}
+footer{position:fixed;bottom:calc(46px + env(safe-area-inset-bottom,0px));left:0;right:0;text-align:center;font-size:12px;opacity:.75;z-index:5;pointer-events:none}
+</style>
+</head>
+<body>
+<div class="hearts" id="hearts"></div>
+<div class="snow" id="snow"></div>
+<div id="lights"></div>
+<div id="ground"><span>🎄</span><span>⛄</span><span>🎁</span><span>🎄</span><span>🎅</span><span>🦌</span><span>🎄</span><span>⛄</span><span>🎁</span></div>
+<div id="chromebar"><div id="cbtxt">للحصول على أفضل تجربة، افتحي الصفحة في المتصفح 🌐</div><button id="cbbtn">افتحي في Chrome</button></div>
+
+<section class="screen on" id="s0">
+  <div class="big">💖</div>
+  <h1 style="font-size:22px;line-height:1.8">إذا كنتِ تعلمين أنكِ مفضّلة لديّ، اضغطي على <span id="go" role="button" tabindex="0" style="color:var(--accent);font-weight:700;text-decoration:underline;cursor:pointer">let’s go</span> 💗</h1>
+</section>
+
+<section class="screen" id="s1">
+  <div class="big">💖</div>
+  <h1>هل تريدينني أن أكون من المفضلين لكِ في هذه السنة؟</h1>
+  <div class="btns">
+    <button id="yes">نعم</button>
+    <button id="no">لا</button>
+  </div>
+</section>
+
+<section class="screen" id="s2">
+  <p class="pick">اختاري واحدًا 🎄</p>
+  <div class="gifts">
+    <button class="gift" data-box="1" aria-label="صندوق ١"><span class="ge">🎁</span><span class="q">؟</span></button>
+    <button class="gift" data-box="2" aria-label="صندوق ٢"><span class="ge">🎁</span><span class="q">؟</span></button>
+    <button class="gift" data-box="3" aria-label="صندوق ٣"><span class="ge">🎁</span><span class="q">؟</span></button>
+  </div>
+</section>
+
+<section class="screen" id="s3">
+  <div class="card">
+    <button class="back" id="back">→ رجوع</button>
+
+    <div id="p1" style="display:none">
+      <h2>💭 سنتكِ</h2>
+      <label class="t" for="q1">ما هي أفضل ذكرى لكِ لهذه السنة؟ 😁</label>
+      <textarea id="q1" style="min-height:80px"></textarea>
+      <label class="t" for="q2">ما أسوأها؟ 😟</label>
+      <textarea id="q2" style="min-height:80px"></textarea>
+      <label class="t" for="q3">وما أمنيات هذه السنة؟ 🤗</label>
+      <textarea id="q3" style="min-height:80px"></textarea>
+    </div>
+
+    <div id="p2" style="display:none">
+      <h2>🎁 أفضل هدية</h2>
+      <label class="t" for="gift">ما هي أفضل هدية يمكن أن يأتي بها لكِ شخص معيّن؟</label>
+      <textarea id="gift"></textarea>
+    </div>
+
+    <div id="p3" style="display:none">
+      <h2>✉️ رسالة لشخص ما</h2>
+      <p class="hint">اكتبي رسالة لمن تريدين، دون ذكر اسمه 🤫</p>
+      <textarea id="msg"></textarea>
+      <p class="bigline">وبلاما تقولي انا زعما راك عزيز وا لي بغيتي ديريه</p>
+    </div>
+
+    <button class="save" id="save">حفظ 💌</button>
+  </div>
+</section>
+
+<section class="screen" id="s4">
+  <div class="card sumcard" style="text-align:center">
+    <div class="big" style="font-size:60px">🥰</div>
+    <h2 id="sumh">شكراً لكِ!</h2>
+    <p id="o0" style="white-space:pre-line"></p>
+    <p id="o1"></p><p id="o2"></p>
+    <p id="left" style="font-size:16px"></p>
+    <p id="st" style="font-size:15px"></p>
+    <button class="save" id="share">إرسالها لأحمد 📤</button>
+    <button class="save ghost" id="more">افتحي صندوقًا آخر 🎁</button>
+  </div>
+</section>
+
+<footer>صديقكِ Hamada lmobermij 💗</footer>
+
+<script>
+(function(){
+  var heartsBox=document.getElementById('hearts');
+  var chars=['❤','💗','💖','💕','♥','🎄','🎁','⭐','🔔'];
+  function spawn(){
+    var e=document.createElement('span');
+    e.className='h';
+    e.textContent=chars[Math.floor(Math.random()*chars.length)];
+    e.style.left=Math.random()*100+'%';
+    e.style.fontSize=(14+Math.random()*26)+'px';
+    var d=5+Math.random()*5;
+    e.style.animationDuration=d+'s';
+    heartsBox.appendChild(e);
+    setTimeout(function(){e.remove()},d*1000);
+  }
+  setInterval(spawn,350);
+  for(var i=0;i<8;i++)setTimeout(spawn,i*120);
+
+  var snowBox=document.getElementById('snow');
+  var deco=['🎄','🎅','⛄','🎁','🔔','⭐','🦌','🍪'];
+  function flake(){
+    var e=document.createElement('span');
+    e.className='f';
+    var rare=Math.random()<.12;
+    e.textContent=rare?deco[Math.floor(Math.random()*deco.length)]:'❄';
+    e.style.left=Math.random()*100+'%';
+    e.style.fontSize=(rare?26:12+Math.random()*14)+'px';
+    e.style.setProperty('--dx',(Math.random()*80-40)+'px');
+    var d=(rare?9:6)+Math.random()*6;
+    e.style.animationDuration=d+'s';
+    snowBox.appendChild(e);
+    setTimeout(function(){e.remove()},d*1000);
+  }
+  setInterval(flake,300);
+  for(var j=0;j<14;j++)setTimeout(flake,j*150);
+  var lt=document.getElementById('lights'),cols=['#e63946','#ffd166','#2e8b57','#4dabf7'];
+  for(var k=0;k<16;k++){var bulb=document.createElement('i');bulb.style.background=cols[k%4];bulb.style.boxShadow='0 0 8px '+cols[k%4];bulb.style.animationDelay=((k%4)*0.4)+'s';lt.appendChild(bulb)}
+
+  function $(id){return document.getElementById(id)}
+  function show(id){
+    ['s0','s1','s2','s3','s4'].forEach(function(s){$(s).classList.remove('on')});
+    $(id).classList.add('on');
+  }
+
+  /* Open-in-browser bar for in-app browsers */
+  (function(){
+    var ua=navigator.userAgent||'';
+    var inApp=/Instagram|FBAN|FBAV|FB_IAB|Snapchat|Line\/|; wv\)/i.test(ua);
+    if(!inApp)return;
+    var android=/Android/i.test(ua);
+    var bar=$('chromebar'),btn=$('cbbtn'),txt=$('cbtxt');
+    bar.style.display='block';
+    var url;
+    try{url=window.top.location.href}catch(e){url=location.href}
+    if(android){
+      btn.addEventListener('click',function(){
+        var intent;
+        try{var u=new URL(url);intent='intent://'+u.host+u.pathname+u.search+u.hash+'#Intent;scheme='+u.protocol.replace(':','')+';package=com.android.chrome;S.browser_fallback_url='+encodeURIComponent(url)+';end'}catch(e){intent=url}
+        try{(window.top||window).location.href=intent}catch(e){window.location.href=intent}
+      });
+    }else{
+      txt.textContent='اضغطي على النقاط الثلاث أو أيقونة المتصفح، ثم اختاري «فتح في المتصفح» 🌐';
+      btn.textContent='نسخ الرابط';
+      btn.addEventListener('click',function(){
+        if(navigator.clipboard){navigator.clipboard.writeText(url).then(function(){btn.textContent='تم النسخ ✅'}).catch(function(){})}
+      });
+    }
+  })();
+
+  /* Screen 0 -> 1 */
+  function enter(){show('s1')}
+  var go=$('go');
+  go.addEventListener('click',enter);
+  go.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' ')enter()});
+
+  /* Screen 1: yes / no */
+  var yes=$('yes'),no=$('no');
+  var step=0,scale=1;
+  var labels=['لا','هل أنتِ واثقة؟ 🥺','متأكدة مئة بالمئة؟','حقاً؟ حتى لو قلبي سيحزن؟ 💔','فكّري مرة ثانية 🥹','أنتِ تمزحين، صح؟','ألن تغيّري رأيك؟','أرجوكِ، فكّري قليلاً 🙏','قلبي يتوسّل إليكِ 💘','هل هذا جوابكِ الأخير؟'];
+  no.addEventListener('click',function(){
+    step++;
+    scale=Math.min(scale+0.3,4);
+    yes.style.transform='scale('+scale+')';
+    no.textContent=labels[Math.min(step,labels.length-1)];
+    no.style.marginInlineStart=(scale*14)+'px';
+  });
+  yes.addEventListener('click',function(){
+    show('s2');
+    chars=['❤','💗','💖','🎄','❄','✨','🎁'];
+    for(var i=0;i<25;i++)setTimeout(spawn,i*60);
+  });
+
+  /* State */
+  var ans={best:'',worst:'',wish:'',gift:'',msg:''};
+  var saved={1:false,2:false,3:false};
+  var current=0;
+  var sid=String(Date.now());
+
+  /* Open a box */
+  document.querySelectorAll('.gift').forEach(function(g){
+    g.addEventListener('click',function(){
+      current=parseInt(g.getAttribute('data-box'),10);
+      ['p1','p2','p3'].forEach(function(p,idx){$(p).style.display=(idx+1===current)?'block':'none'});
+      show('s3');
+      for(var i=0;i<12;i++)setTimeout(spawn,i*60);
+    });
+  });
+  $('back').addEventListener('click',function(){show('s2')});
+  $('more').addEventListener('click',function(){show('s2')});
+
+  function textOut(){
+    var t='💌 إجاباتها:\n';
+    if(ans.best)t+='😁 أفضل ذكرى: '+ans.best+'\n';
+    if(ans.worst)t+='😟 أسوأ ما في السنة: '+ans.worst+'\n';
+    if(ans.wish)t+='🤗 أمنيات السنة: '+ans.wish+'\n';
+    if(ans.gift)t+='🎁 أفضل هدية: '+ans.gift+'\n';
+    if(ans.msg)t+='✉️ رسالة (بدون اسم): '+ans.msg+'\n';
+    return t.trim();
+  }
+
+  function render(){
+    var o0=$('o0'),l0=[];
+    if(ans.best)l0.push('😁 أفضل ذكرى: '+ans.best);
+    if(ans.worst)l0.push('😟 أسوأ ما في السنة: '+ans.worst);
+    if(ans.wish)l0.push('🤗 أمنيات السنة: '+ans.wish);
+    o0.textContent=l0.join('\n');
+    o0.style.display=l0.length?'block':'none';
+    var o1=$('o1'),o2=$('o2');
+    o1.textContent=ans.gift?'🎁 أفضل هدية: '+ans.gift:'';
+    o1.style.display=ans.gift?'block':'none';
+    o2.textContent=ans.msg?'✉️ رسالتها: '+ans.msg:'';
+    o2.style.display=ans.msg?'block':'none';
+    document.querySelectorAll('.gift').forEach(function(g){g.classList.toggle('done',!!saved[g.getAttribute('data-box')])});
+    var left=3-((saved[1]?1:0)+(saved[2]?1:0)+(saved[3]?1:0));
+    var all=left===0;
+    $('share').style.display=all?'block':'none';
+    $('more').style.display=all?'none':'block';
+    $('sumh').textContent=all?'شكراً لكِ!':'تم الحفظ 💗';
+    $('left').textContent=all?'':'افتحي باقي الصناديق 🎁 (بقي: '+left+')';
+  }
+
+  /* Save */
+  $('save').addEventListener('click',function(){
+    if(current===1){ans.best=$('q1').value.trim();ans.worst=$('q2').value.trim();ans.wish=$('q3').value.trim()}
+    if(current===2)ans.gift=$('gift').value.trim();
+    if(current===3)ans.msg=$('msg').value.trim();
+    saved[current]=true;
+    render();
+    show('s4');
+    for(var i=0;i<25;i++)setTimeout(spawn,i*60);
+    var st=$('st');
+    st.textContent='';
+    (async function(){
+      try{
+        var db=window.claude&&await window.claude.use('db');
+        if(!db)return;
+        await db.doc('answers/'+sid).set({best:ans.best,worst:ans.worst,wish:ans.wish,gift:ans.gift,msg:ans.msg,at:new Date().toISOString()});
+        if(saved[1]&&saved[2]&&saved[3])st.textContent='تم حفظ إجاباتها لأحمد ✅';
+      }catch(e){}
+    })();
+  });
+
+  /* Send */
+  $('share').addEventListener('click',function(){
+    var st=$('st');
+    var text=textOut();
+    if(navigator.share){
+      navigator.share({text:text}).catch(function(){});
+    }else if(navigator.clipboard){
+      navigator.clipboard.writeText(text).then(function(){st.textContent='تم النسخ، الصقيها في رسالة لأحمد 💌'}).catch(function(){});
+    }
+  });
+})();
+</script>
+</body>
+</html>
